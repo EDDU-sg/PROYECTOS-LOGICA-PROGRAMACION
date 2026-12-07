@@ -5,64 +5,95 @@
 
 
 # A CONTINUACION EL CODIGO DE PYTHON DEL JUEGO 
+
+
 import random
 
-def obtener_eleccion_computadora():
-    opciones = ["piedra", "papel", "tijera"]
-    return random.choice(opciones)
+# =====================================
+# JUEGO: PIEDRA, PAPEL O TIJERA
+# =====================================
 
-def determinar_ganador(jugador, computadora):
+# Variable para llevar el marcador
+puntos_jugador = 0
+puntos_computadora = 0
+
+# Lista con las opciones del juego
+opciones = ["piedra", "papel", "tijera"]
+
+# Mensaje de bienvenida
+print("===================================")
+print("   BIENVENIDO A PIEDRA, PAPEL O TIJERA")
+print("===================================")
+
+# Bucle principal: permite jugar varias rondas
+while True:
+
+    print("\nElige una opción:")
+    print("1. Piedra")
+    print("2. Papel")
+    print("3. Tijera")
+    print("4. Salir")
+
+    # Solicitar la opción del jugador
+    jugador = input("\nIngresa tu opción: ").lower()
+
+    # Condición para salir del juego
+    if jugador == "4" or jugador == "salir":
+        print("\n¡Gracias por jugar!")
+        break
+
+    # Verificar que la opción sea válida
+    if jugador not in opciones:
+        print("Opción no válida. Intenta nuevamente.")
+        continue
+
+    # La computadora selecciona una opción al azar
+    computadora = random.choice(opciones)
+
+    # Mostrar las elecciones
+    print("\nTú elegiste:", jugador)
+    print("La computadora eligió:", computadora)
+
+    # =====================================
+    # ESTRUCTURAS CONDICIONALES
+    # =====================================
+
+    # Comprobar quién gana la ronda
     if jugador == computadora:
-        return "empate"
-    elif (
-        (jugador == "piedra" and computadora == "tijera") or
-        (jugador == "papel" and computadora == "piedra") or
-        (jugador == "tijera" and computadora == "papel")
-    ):
-        return "jugador"
+        print("\n¡Es un empate!")
+
+    elif (jugador == "piedra" and computadora == "tijera") or \
+         (jugador == "papel" and computadora == "piedra") or \
+         (jugador == "tijera" and computadora == "papel"):
+
+        print("\n¡Felicidades! Ganaste esta ronda.")
+        puntos_jugador += 1
+
     else:
-        return "computadora"
+        print("\nLa computadora ganó esta ronda.")
+        puntos_computadora += 1
 
-def jugar():
-    print("========================================")
-    print(" ¡Bienvenido a Piedra, Papel o Tijera!  ")
-    print("========================================")
-    
-    puntos_jugador = 0
-    puntos_computadora = 0
-    opciones_validas = ["piedra", "papel", "tijera"]
-    
-    while True:
-        # Pedir la jugada y convertirla a minúsculas
-        jugador = input("\nElige piedra, papel o tijera (o escribe 'salir' para terminar): ").lower()
-        
-        if jugador == "salir":
-            print("\n¡Gracias por jugar! Resultado final:")
-            print(f"Tú: {puntos_jugador} | Computadora: {puntos_computadora}")
-            break
-            
-        if jugador not in opciones_validas:
-            print("Opción no válida. Por favor, elige entre piedra, papel o tijera.")
-            continue
-            
-        computadora = obtener_eleccion_computadora()
-        
-        print(f"Tu elección: {jugador}")
-        print(f"Elección de la computadora: {computadora}")
-        
-        resultado = determinar_ganador(jugador, computadora)
-        
-        if resultado == "empate":
-            print("¡Es un empate!")
-        elif resultado == "jugador":
-            print("¡Has ganado esta ronda!")
-            puntos_jugador += 1
-        else:
-            print("¡La computadora ha ganado esta ronda!")
-            puntos_computadora += 1
-            
-        print(f"Marcador -> Tú: {puntos_jugador} | Computadora: {puntos_computadora}")
+    # Mostrar el marcador actualizado
+    print("\n---------- MARCADOR ----------")
+    print("Tus puntos:", puntos_jugador)
+    print("Puntos de la computadora:", puntos_computadora)
+    print("------------------------------")
 
-# Ejecutar el juego
-if __name__ == "__main__":
-    jugar()
+# =====================================
+# RESULTADO FINAL
+# =====================================
+
+print("\n========== RESULTADO FINAL ==========")
+print("Puntos del jugador:", puntos_jugador)
+print("Puntos de la computadora:", puntos_computadora)
+
+if puntos_jugador > puntos_computadora:
+    print("¡FELICIDADES! Eres el ganador del juego.")
+
+elif puntos_jugador < puntos_computadora:
+    print("La computadora ganó el juego.")
+
+else:
+    print("¡El juego terminó en empate!")
+
+print("=====================================")
