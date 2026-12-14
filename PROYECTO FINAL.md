@@ -59,6 +59,24 @@ if __name__ == "__main__":
     jugar()
 
 
+#ESTRUCTURA ACTUAL#
+
+Inicio
+Marcador en cero
+Pedir jugada
+¿Es "s"?
+Sí
+Despedida
+Fin
+No
+¿Válida?
+Sí
+No
+Computadora elige al azar
+Decidir ganador
+Empate, usuario o computadora
+Actualizar y mostrar marcador
+
 
 
 
